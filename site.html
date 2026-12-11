@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f17">
+  <meta name="description" content="Закрытое пространство для анализа рынков: графики, обзоры аналитиков, сценарии и рыночные инсайты. Доступ по приглашению.">
+  <title>ATLAS — закрытый трейдинг-клуб</title>
+  <style>
+    :root { color-scheme: dark; --bg: #090f17; --panel: #111c29; --line: #293747; --text: #f0f4f5; --muted: #9caebc; --lime: #b9e86a; --lime-dark: #8cc74b; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body::before { content: ""; position: absolute; inset: 0 0 auto; height: 950px; pointer-events: none; background: radial-gradient(circle at 70% 20%, #1e3833 0, transparent 43%), radial-gradient(circle at 4% 8%, #132430 0, transparent 36%); opacity: .75; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .shell { position: relative; width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 92px; border-bottom: 1px solid #ffffff1b; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 22px; font-weight: 850; letter-spacing: .16em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--lime); border-radius: 10px; color: var(--lime); font-size: 20px; letter-spacing: 0; transform: rotate(-12deg); }
+    .brand-mark span { transform: rotate(12deg); }
+    .top-right { display: flex; align-items: center; gap: 25px; font-size: 13px; color: var(--muted); }
+    .top-right span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 1px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px #b9e86a9c; }
+    .top-link { padding: 10px 17px; border: 1px solid #71827385; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 650; transition: border-color .2s, background .2s; }
+    .top-link:hover { border-color: var(--lime); background: #b9e86a15; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(380px, .98fr); align-items: center; gap: clamp(32px, 6vw, 90px); padding: 88px 0 94px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #b9e86a42; border-radius: 100px; color: var(--lime); background: #b9e86a0c; font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: "✦"; font-size: 15px; line-height: 1; }
+    h1 { max-width: 650px; margin: 25px 0 22px; font-size: clamp(46px, 5.5vw, 76px); line-height: 1.07; letter-spacing: -.055em; font-weight: 800; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .intro { max-width: 510px; margin: 0; color: #afbdc8; font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 53px; padding: 0 22px; border: 0; border-radius: 9px; background: var(--lime); color: #102015; font-weight: 800; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { background: #cef58e; transform: translateY(-2px); }
+    .button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .hero-note { color: var(--muted); font-size: 13px; }
+    .chart-card { position: relative; overflow: hidden; min-height: 417px; border: 1px solid #65827649; border-radius: 18px; background: linear-gradient(150deg, #162934, #101b28 65%, #142227); box-shadow: 0 28px 90px #0007; }
+    .chart-card::after { content: ""; position: absolute; width: 240px; height: 240px; right: -90px; top: -110px; border-radius: 50%; background: #b9e86a12; filter: blur(24px); }
+    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 27px 29px 0; }
+    .chart-kicker, .chart-caption { display: block; color: #8fa6b5; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .chart-title { display: block; margin-top: 7px; font-size: 21px; font-weight: 750; }
+    .chart-pill { padding: 7px 10px; border-radius: 6px; background: #b9e86a1c; color: var(--lime); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .chart { display: block; width: 100%; height: 245px; margin-top: 17px; }
+    .chart-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 29px; padding: 18px 0 22px; border-top: 1px solid #ffffff1a; }
+    .chart-bottom strong { color: var(--lime); font-size: 12px; font-weight: 700; }
+    .section { padding: 15px 0 110px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .overline { color: var(--lime); font-size: 11px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.16; letter-spacing: -.035em; }
+    .section-heading p { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+    .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .feature { min-height: 210px; padding: 25px 22px; border: 1px solid var(--line); border-radius: 12px; background: #111b27c9; }
+    .feature-icon { display: grid; place-items: center; width: 39px; height: 39px; margin-bottom: 24px; border: 1px solid #b9e86a40; border-radius: 9px; color: var(--lime); background: #b9e86a11; font-size: 21px; }
+    .feature h3 { margin: 0 0 8px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .access-wrap { padding: 0 0 96px; }
+    .access { display: grid; grid-template-columns: .95fr 1.05fr; overflow: hidden; border: 1px solid #526e5a78; border-radius: 18px; background: #121e29; }
+    .access-info { display: flex; flex-direction: column; justify-content: center; padding: clamp(34px, 5vw, 65px); background: radial-gradient(circle at 2% 100%, #31524680, transparent 65%), #162630; }
+    .access-info h2 { max-width: 420px; margin: 19px 0 16px; }
+    .access-info > p { max-width: 380px; margin: 0; color: #afbdc8; line-height: 1.7; }
+    .access-steps { display: flex; align-items: center; gap: 12px; margin-top: 43px; color: #d4dfdb; font-size: 12px; }
+    .access-steps b { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border: 1px solid #b9e86a7a; border-radius: 50%; color: var(--lime); font-size: 12px; }
+    .access-steps i { width: 25px; height: 1px; background: #6a807c; }
+    .form-panel { padding: clamp(30px, 5vw, 57px); }
+    .form-panel h3 { margin: 0 0 7px; font-size: 24px; letter-spacing: -.025em; }
+    .form-panel > p { margin: 0 0 25px; color: var(--muted); font-size: 13px; }
+    .field { display: block; margin: 0 0 17px; color: #d5e0e2; font-size: 12px; font-weight: 650; }
+    .field input { display: block; width: 100%; height: 48px; margin-top: 8px; padding: 0 14px; border: 1px solid #394a57; border-radius: 8px; outline: none; background: #0c1621; color: var(--text); font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+    .field input::placeholder { color: #758994; }
+    .field input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px #b9e86a20; }
+    .submit { width: 100%; margin-top: 6px; }
+    .form-message { margin: 13px 0 0; padding: 11px 13px; border: 1px solid #f0978566; border-radius: 7px; background: #a8322b22; color: #ffbbb0; font-size: 12px; line-height: 1.5; }
+    .form-message[hidden] { display: none; }
+    .form-message.ok { border-color: #b9e86a66; background: #b9e86a12; color: var(--lime); }
+    .form-help { margin: 18px 0 0; color: #8195a1; font-size: 11px; line-height: 1.6; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 27px 0 35px; border-top: 1px solid #ffffff1a; color: #8497a4; font-size: 11px; }
+    footer p { max-width: 460px; margin: 0; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding: 70px 0; } .chart-card { max-width: 650px; } .features { grid-template-columns: repeat(2, 1fr); } .access { grid-template-columns: 1fr; } .access-info { min-height: 325px; } }
+    @media (max-width: 560px) { .shell { width: min(100% - 32px, 1160px); } .topbar { min-height: 72px; } .top-right > span { display: none; } .top-link { padding: 8px 11px; } .hero { padding: 62px 0 64px; } h1 { font-size: clamp(40px, 11vw, 56px); } .intro { font-size: 15px; } .chart-card { min-height: 360px; } .chart-head { padding: 22px 20px 0; } .chart { height: 215px; } .chart-bottom { margin: 0 20px; } .section { padding-bottom: 75px; } .section-heading { display: block; } .section-heading p { margin-top: 12px; } .features { grid-template-columns: 1fr; } .feature { min-height: 0; } .feature-icon { margin-bottom: 16px; } .access-wrap { padding-bottom: 60px; } .access-info { min-height: 0; } .access-steps { flex-wrap: wrap; } footer { align-items: flex-start; flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ATLAS — на главную"><span class="brand-mark" aria-hidden="true"><span>⌁</span></span> ATLAS</a>
+      <div class="top-right"><span>Закрытое сообщество</span><a class="top-link" href="#access">Войти в клуб ↗</a></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Доступ по приглашению</div>
+          <h1 id="hero-title">Рынок меняется.<br><em>Будь на шаг впереди.</em></h1>
+          <p class="intro">Закрытое пространство для тех, кто следит за рынком внимательно. Графики, аналитика, актуальные сценарии и рыночные инсайты — в одном месте.</p>
+          <div class="hero-actions"><a class="button" href="#access">Перейти ко входу <span aria-hidden="true">↗</span></a><span class="hero-note">Только для приглашённых участников</span></div>
+        </div>
+        <div class="chart-card" aria-label="Декоративная иллюстрация графика рынка">
+          <div class="chart-head"><div><span class="chart-kicker">Взгляд на рынок</span><span class="chart-title">Аналитика в фокусе</span></div><span class="chart-pill">● MARKET VIEW</span></div>
+          <svg class="chart" viewBox="0 0 540 245" role="img" aria-label="Иллюстративная линия тренда, не реальные котировки" preserveAspectRatio="none">
+            <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9e86a" stop-opacity=".28"/><stop offset="1" stop-color="#b9e86a" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="#91b8b6" stroke-opacity=".12" stroke-width="1"><path d="M0 42H540M0 91H540M0 140H540M0 189H540M58 0V245M160 0V245M262 0V245M364 0V245M466 0V245"/></g>
+            <path d="M0 191 C32 177 50 187 72 164 S117 141 136 157 S175 184 194 144 S226 123 246 133 S281 149 305 105 S338 116 358 94 S395 111 417 68 S451 83 472 53 S512 58 540 27 V245H0Z" fill="url(#area)"/>
+            <path d="M0 191 C32 177 50 187 72 164 S117 141 136 157 S175 184 194 144 S226 123 246 133 S281 149 305 105 S338 116 358 94 S395 111 417 68 S451 83 472 53 S512 58 540 27" fill="none" stroke="#b9e86a" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            <circle cx="472" cy="53" r="6" fill="#b9e86a"/><circle cx="472" cy="53" r="13" fill="#b9e86a" fill-opacity=".15"/>
+          </svg>
+          <div class="chart-bottom"><span class="chart-caption">Иллюстрация · не рыночные данные</span><strong>Смотри глубже ↗</strong></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="features-title">
+        <div class="section-heading"><div><span class="overline">Внутри клуба</span><h2 id="features-title">Всё важное — под рукой</h2></div><p>Инструменты и наблюдения, которые помогают держать руку на пульсе рынка.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><h3>Графики</h3><p>Наглядное представление движения рынка и важных уровней.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">◈</div><h3>Аналитика</h3><p>Обзоры и разборы от опытных рыночных аналитиков.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">↗</div><h3>Прогнозы</h3><p>Актуальные сценарии и точки внимания на ближайший период.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">✳</div><h3>Инсайты</h3><p>Закрытые наблюдения и идеи для собственного анализа.</p></article>
+        </div>
+      </section>
+
+      <section class="access-wrap" id="access" aria-labelledby="access-title">
+        <div class="access">
+          <div class="access-info"><span class="overline">Вход для участников</span><h2 id="access-title">Ваш доступ начинается здесь.</h2><p>Получили приглашение от организатора? Введите выданные данные, чтобы перейти в закрытое пространство клуба.</p><div class="access-steps"><b>1</b> Приглашение <i aria-hidden="true"></i><b>2</b> Вход <i aria-hidden="true"></i><b>3</b> Клуб</div></div>
+          <div class="form-panel"><h3>Войти в аккаунт</h3><p>Используйте данные, которые вам передал организатор.</p>
+            <form id="login-form" action="/api/auth/login" method="post">
+              <label class="field">Логин или email<input name="login" type="text" autocomplete="username" placeholder="Ваш логин" required maxlength="254"></label>
+              <label class="field">Пароль<input name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required></label>
+              <label class="field">Код приглашения<input name="inviteCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код от организатора" required maxlength="128"></label>
+              <button class="button submit" type="submit">Войти в клуб <span aria-hidden="true">↗</span></button>
+              <p id="form-message" class="form-message" role="status" aria-live="polite" hidden></p>
+            </form>
+            <p class="form-help">Нет данных для входа? Обратитесь к организатору клуба. Открытой регистрации нет.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>© <span id="year">2026</span> ATLAS. Закрытый трейдинг-клуб.</span><p>Материалы клуба носят информационный характер и не являются индивидуальной инвестиционной рекомендацией.</p></footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('form-message');
+    const submit = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      message.hidden = true;
+      message.classList.remove('ok');
+      submit.disabled = true;
+      const originalLabel = submit.innerHTML;
+      submit.textContent = 'Проверяем доступ…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          cache: 'no-store',
+          body: JSON.stringify({
+            login: form.elements.login.value.trim(),
+            password: form.elements.password.value,
+            inviteCode: form.elements.inviteCode.value.trim()
+          })
+        });
+        if (response.status === 401) {
+          message.textContent = 'Доступ не подтверждён (401). Проверьте логин, пароль и код приглашения.';
+        } else if (response.status === 403) {
+          message.textContent = 'Доступ по этому приглашению ограничен. Свяжитесь с организатором.';
+        } else if (response.ok) {
+          message.classList.add('ok');
+          message.textContent = 'Данные приняты. Доступ к кабинету появится после его подключения.';
+        } else {
+          message.textContent = 'Не удалось выполнить вход. Попробуйте позже или свяжитесь с организатором.';
+        }
+      } catch (_) {
+        message.textContent = 'Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.';
+      } finally {
+        message.hidden = false;
+        submit.disabled = false;
+        submit.innerHTML = originalLabel;
+      }
+    });
+  </script>
+</body>
+</html>
